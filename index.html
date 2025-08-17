@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الخاتم السليماني المتكامل - الأسرار الكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a061f, #1a0c3e, #0f0829);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(101, 31, 255, 0.1) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .input-section, .result-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .input-section::before, .result-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #4fc3f7;
+            border-bottom: 2px solid #4fc3f7;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #bb86fc;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.5);
+            border-color: #bb86fc;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #daa520, #b8860b);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.3rem;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(218, 165, 32, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #673ab7, #512da8);
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(45deg);
+            transition: all 0.8s ease;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(45deg, #b8860b, #daa520);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(218, 165, 32, 0.5);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #512da8, #673ab7);
+        }
+        
+        .btn:hover::before {
+            top: 50%;
+            left: 50%;
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border-left: 5px solid #daa520;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 0 5px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #daa520;
+            color: #ffeb3b;
+            background: rgba(218, 165, 32, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .result-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(187, 134, 252, 0.3);
+        }
+        
+        .sign-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+        }
+        
+        .result-label {
+            color: #bb86fc;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffeb3b;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .planet-details {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-label {
+            width: 180px;
+            color: #4fc3f7;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+        
+        .planet-icon {
+            font-size: 1.8rem;
+        }
+        
+        .talisman {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid rgba(218, 165, 32, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .talisman-title {
+            color: #daa520;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.3);
+        }
+        
+        .talisman-code {
+            font-family: monospace;
+            font-size: 2.2rem;
+            letter-spacing: 8px;
+            color: #ffeb3b;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        }
+        
+        .talisman-explanation {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+        }
+        
+        .talisman-symbols {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .symbol {
+            font-size: 5rem;
+            margin: 15px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            animation: glow 3s infinite alternate;
+            transform: rotate(0deg);
+            transition: all 0.5s ease;
+        }
+        
+        .symbol:hover {
+            transform: rotate(15deg) scale(1.2);
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.7); }
+        }
+        
+        .symbol:nth-child(1) { color: #ff5252; animation-delay: 0s; }
+        .symbol:nth-child(2) { color: #4fc3f7; animation-delay: 0.5s; }
+        .symbol:nth-child(3) { color: #ffeb3b; animation-delay: 1s; }
+        .symbol:nth-child(4) { color: #bb86fc; animation-delay: 1.5s; }
+        
+        .secret-words {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 15px;
+        }
+        
+        .secret-word {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #ffeb3b;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            font-size: 1.3rem;
+            min-width: 150px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .secret-word:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+            background: rgba(218, 165, 32, 0.2);
+        }
+        
+        .war-analysis {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(139, 0, 0, 0.25);
+            border-radius: 15px;
+            border-left: 5px solid #8b0000;
+        }
+        
+        .war-title {
+            color: #ff5252;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 82, 82, 0.3);
+        }
+        
+        .war-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .war-stat {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .war-stat-value {
+            font-size: 2.2rem;
+            color: #ff5252;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 82, 82, 0.5);
+        }
+        
+        .war-stat-label {
+            color: #e0e0e0;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        .hidden-secret {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px dashed #daa520;
+            position: relative;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .hidden-secret:hover {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: #ffd700;
+        }
+        
+        .hidden-secret::after {
+            content: "انقر للكشف عن السر الأعظم";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #daa520;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
+        }
+        
+        .hidden-secret.revealed::after {
+            display: none;
+        }
+        
+        .secret-content {
+            display: none;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .secret-content h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .dominant-analysis {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .dominant-result {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .dominant-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .dominant-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 250px;
+            margin: 10px;
+            text-align: center;
+        }
+        
+        .dominant-card-title {
+            color: #4fc3f7;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #bbbbbb;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .power-source {
+            margin-top: 15px;
+            font-style: italic;
+            color: #daa520;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+                margin: 5px 0;
+                text-align: center;
+            }
+            
+            .war-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .talisman-code {
+                font-size: 1.5rem;
+                letter-spacing: 4px;
+                padding: 15px;
+            }
+            
+            .symbol {
+                font-size: 3.5rem;
+            }
+            
+            .dominant-details {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-ring"></i> برنامج الخاتم السليماني المتكامل</h1>
+            <p class="subtitle">الأسرار الكاملة للبرج الباطني والروحاني والطلاسم وتحليل الحروب وحساب الغالب والمغلوب</p>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2 class="section-title"><i class="fas fa-user-circle"></i> بيانات الشخص الروحانية</h2>
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-signature"></i> الاسم الكامل للشخص:</label>
+                    <input type="text" id="name" placeholder="أدخل الاسم الكامل كما هو في السجلات الروحانية">
+                </div>
+                <div class="form-group">
+                    <label for="mother"><i class="fas fa-female"></i> اسم الأم الكامل:</label>
+                    <input type="text" id="mother" placeholder="أدخل اسم الأم الكامل بلا نقصان">
+                </div>
+                <div class="form-group">
+                    <label for="birthdate"><i class="fas fa-calendar-alt"></i> تاريخ الميلاد:</label>
+                    <input type="date" id="birthdate">
+                </div>
+                <div class="form-group">
+                    <label for="birthtime"><i class="fas fa-clock"></i> وقت الميلاد:</label>
+                    <input type="time" id="birthtime" value="12:00">
+                </div>
+                <div class="form-group">
+                    <label for="intention"><i class="fas fa-praying-hands"></i> النية الروحانية:</label>
+                    <textarea id="intention" rows="3" placeholder="اكتب نيتك الروحانية (لزيادة قوة البرنامج)"></textarea>
+                </div>
+                <button class="btn" onclick="calculate()">
+                    <i class="fas fa-calculator"></i> استخراج الأسرار الكاملة
+                </button>
+                
+                <div class="form-group" style="margin-top: 40px; border-top: 1px solid #daa520; padding-top: 20px;">
+                    <h2 class="section-title"><i class="fas fa-crown"></i> حساب الغالب والمغلوب</h2>
+                    <div class="form-group">
+                        <label for="name1"><i class="fas fa-user"></i> الاسم الأول:</label>
+                        <input type="text" id="name1" placeholder="أدخل الاسم الأول">
+                    </div>
+                    <div class="form-group">
+                        <label for="name2"><i class="fas fa-user"></i> الاسم الثاني:</label>
+                        <input type="text" id="name2" placeholder="أدخل الاسم الثاني">
+                    </div>
+                    <button class="btn btn-secondary" onclick="calculateDominant()">
+                        <i class="fas fa-crown"></i> احسب الغالب والمغلوب
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('results')">النتائج الأساسية</div>
+                    <div class="tab" onclick="switchTab('talisman')">الطلسم والكلمات السرية</div>
+                    <div class="tab" onclick="switchTab('war')">تحليل الحروب</div>
+                    <div class="tab" onclick="switchTab('dominant')">الغالب والمغلوب</div>
+                </div>
+                
+                <div class="result-container" id="results">
+                    <!-- تبويب النتائج الأساسية -->
+                    <div class="tab-content active" id="results-content">
+                        <h2 class="section-title"><i class="fas fa-star"></i> الخريطة الفلكية والروحانية الكاملة</h2>
+                        
+                        <div class="result-grid">
+                            <div class="result-card">
+                                <div class="sign-icon">♈</div>
+                                <div class="result-label">البرج الباطني (الشخصي)</div>
+                                <div class="result-value" id="innerSign">الحمل</div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <div class="sign-icon">♓</div>
+                                <div class="result-label">البرج الروحاني (الأم)</div>
+                                <div class="result-value" id="spiritualSign">الحوت</div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <div class="sign-icon">☉</div>
+                                <div class="result-label">الكوكب الحاكم الباطني</div>
+                                <div class="result-value" id="innerPlanet">المريخ</div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <div class="sign-icon">♃</div>
+                                <div class="result-label">الكوكب الحاكم الروحاني</div>
+                                <div class="result-value" id="spiritualPlanet">المشتري</div>
+                            </div>
+                        </div>
+                        
+                        <div class="planet-details">
+                            <h3 class="section-title"><i class="fas fa-key"></i> الأسرار الروحانية</h3>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-users planet-icon"></i>
+                                    الخدام الروحانيون:
+                                </div>
+                                <div class="detail-value" id="servants">سرائيل، روقيائيل، سمهليل، عنانيائيل</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-calendar-day planet-icon"></i>
+                                    الأيام المقدسة:
+                                </div>
+                                <div class="detail-value" id="days">الخميس، الثلاثاء عند اكتمال القمر</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-crown planet-icon"></i>
+                                    الغالب في البرج:
+                                </div>
+                                <div class="detail-value" id="dominantPlanet">القمر، الزهرة، المشتري</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-shield-alt planet-icon"></i>
+                                    المغلوب في البرج:
+                                </div>
+                                <div class="detail-value" id="dominatedPlanet">المريخ، زحل، عطارد</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-signature planet-icon"></i>
+                                    الأسماء العلوية:
+                                </div>
+                                <div class="detail-value" id="upperNames">يهوه، أدوناي، إيل، شاداي</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-info-circle planet-icon"></i>
+                                    المنزلة الروحانية:
+                                </div>
+                                <div class="detail-value" id="spiritualStatus">حاكم على الحكمة والرحمة والتوسع، وارث أسرار الأنبياء</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الطلسم والكلمات السرية -->
+                    <div class="tab-content" id="talisman-content">
+                        <h2 class="section-title"><i class="fas fa-magic"></i> الطلسم والكلمات السرية المقدسة</h2>
+                        
+                        <div class="talisman">
+                            <h3 class="talisman-title">طلسم الخاتم السليماني الخاص بك</h3>
+                            <div class="talisman-code" id="talismanCode">خاتم سليمان ٩٧</div>
+                            
+                            <div class="talisman-symbols">
+                                <div class="symbol">✡</div>
+                                <div class="symbol">✪</div>
+                                <div class="symbol">✦</div>
+                                <div class="symbol">❂</div>
+                            </div>
+                            
+                            <p class="talisman-explanation">
+                                هذا الطلسم الفريد تم استخراجه من أسماءك وتاريخ ميلادك باستخدام علوم الخاتم السليماني. 
+                                الرموز تمثل القوى الأربعة الأساسية التي تحكم برجك: النار، الماء، الهواء، التراب.
+                            </p>
+                            
+                            <h3 class="talisman-title">الكلمات السرية المقدسة</h3>
+                            <div class="secret-words">
+                                <div class="secret-word">غلب</div>
+                                <div class="secret-word">السن</div>
+                                <div class="secret-word">خُلُو</div>
+                                <div class="secret-word">إنه</div>
+                                <div class="secret-word">الرجيم</div>
+                            </div>
+                            
+                            <div class="talisman-explanation">
+                                <p>هذه الكلمات تمثل مفاتيح الأسرار التي ذكرها الإمام البوني وعلي بن أبي طالب في كتبهم:</p>
+                                <ul style="list-style-type: none; padding: 0; text-align: right;">
+                                    <li><strong>غلب</strong>: تشير إلى القوة والغلبة والنصر على الأعداء</li>
+                                    <li><strong>السن</strong>: تمثل الحماية من الشرور والأمراض</li>
+                                    <li><strong>خُلُو</strong>: ترمز إلى التطهير الروحاني والتحرر من القيود</li>
+                                    <li><strong>إنه</strong>: اسم من أسماء الله الحسنى المستخدمة في الأسحار</li>
+                                    <li><strong>الرجيم</strong>: طرد الشياطين والطاقات السلبية</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="hidden-secret" onclick="revealSecret(this)">
+                                <div class="secret-content">
+                                    <h3>السر الأعظم للطلسم</h3>
+                                    <p>بسم الله الرحمن الرحيم، هذا الطلسم يحمل سر القوة الروحانية التي تربط بين الأسماء والكواكب. عند استخدامه مع النية الصادقة، فإنه:</p>
+                                    <ul>
+                                        <li>يفتح أبواب الرزق والحكمة</li>
+                                        <li>يحمي من العين والحسد والسحر</li>
+                                        <li>يقوي القدرات الروحانية والحدس</li>
+                                        <li>يجلب النصر في الصراعات والمنافسات</li>
+                                        <li>يرفع الحجب بينك وبين عالم الأسرار</li>
+                                    </ul>
+                                    <p>طريقة الاستخدام: اكتب الطلسم على ورقة بيضاء نقية يوم الخميس عند شروق الشمس. احمله معك واقرأ الكلمات السرية 7 مرات صباحاً ومساءً.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب تحليل الحروب -->
+                    <div class="tab-content" id="war-content">
+                        <h2 class="section-title"><i class="fas fa-shield-alt"></i> تحليل الحروب والصراعات</h2>
+                        
+                        <div class="war-analysis">
+                            <div class="war-title">تحليل قوتك في الصراعات بناءً على أسرار الخاتم السليماني</div>
+                            <div class="result-value" id="warResult">يغلب في معارك الثبات والاستقرار والحكمة</div>
+                            
+                            <div class="war-stats">
+                                <div class="war-stat">
+                                    <div class="war-stat-value">٨٥٪</div>
+                                    <div class="war-stat-label">قوة الدفاع</div>
+                                </div>
+                                <div class="war-stat">
+                                    <div class="war-stat-value">٧٠٪</div>
+                                    <div class="war-stat-label">قوة الهجوم</div>
+                                </div>
+                                <div class="war-stat">
+                                    <div class="war-stat-value">٩٢٪</div>
+                                    <div class="war-stat-label">قوة التحمل</div>
+                                </div>
+                                <div class="war-stat">
+                                    <div class="war-stat-value">٨٨٪</div>
+                                    <div class="war-stat-label">قوة الإستراتيجية</div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-trophy"></i>
+                                    نقاط القوة:
+                                </div>
+                                <div class="detail-value" id="strengths">الصبر، التخطيط الاستراتيجي، الدفاع عن المبادئ، التحليل الدقيق، القدرة على استشراف المستقبل</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    نقاط الضعف:
+                                </div>
+                                <div class="detail-value" id="weaknesses">التسرع أحياناً، العناد في بعض المواقف، الحساسية للنقد</div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-label">
+                                    <i class="fas fa-chess-knight"></i>
+                                    استراتيجية مقترحة:
+                                </div>
+                                <div class="detail-value" id="strategy">التركيز على الدفاع واختيار معاركك بحكمة، استخدام الوقت لصالحك، استغلال نقاط ضعف الخصوم في الوقت المناسب، التحالف مع أصحاب برج الثور والعقرب</div>
+                            </div>
+                            
+                            <div class="talisman">
+                                <h3 class="talisman-title">كلمات القوة للحروب والصراعات</h3>
+                                <div class="secret-words">
+                                    <div class="secret-word">بكم</div>
+                                    <div class="secret-word">حكيم</div>
+                                    <div class="secret-word">دائرة</div>
+                                    <div class="secret-word">الأعراب</div>
+                                    <div class="secret-word">الغلبة</div>
+                                </div>
+                                
+                                <div class="talisman-explanation">
+                                    <p>هذه الكلمات تم استخراجها من أسفار الإمام البوني وكتابات علي بن أبي طالب كرم الله وجهه:</p>
+                                    <ul style="list-style-type: none; padding: 0; text-align: right;">
+                                        <li><strong>بكم</strong>: تمنع كيد الأعداء وتحبط خططهم</li>
+                                        <li><strong>حكيم</strong>: تجلب الحكمة في اتخاذ القرارات الحربية</li>
+                                        <li><strong>دائرة</strong>: تشكل حماية روحانية حولك</li>
+                                        <li><strong>الأعراب</strong>: ترمز إلى المرونة في التحرك والتكيف مع الظروف</li>
+                                        <li><strong>الغلبة</strong>: تضمن النصر والتفوق في المواجهات</li>
+                                    </ul>
+                                    <p>طريقة الاستخدام: اكتب هذه الكلمات على ورقة صفراء يوم الثلاثاء. احملها معك أثناء المواجهات واقرأها 3 مرات قبل أي صراع.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="hidden-secret" onclick="revealSecret(this)">
+                                <div class="secret-content">
+                                    <h3>السر الأعظم للنصر في الحروب</h3>
+                                    <p>بسم الله الرحمن الرحيم، هذا السر منقوش على الخاتم السليماني الأصلي:</p>
+                                    <p style="font-size: 1.8rem; color: #ffd700; text-align: center; margin: 20px 0; font-weight: bold;">
+                                        يَا حَيُّ يَا قَيُّومُ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ
+                                    </p>
+                                    <p>هذا الاسم الأعظم من أسماء الله تعالى، وقد أوحى به جبريل إلى سليمان عليه السلام. عند استخدامه:</p>
+                                    <ul>
+                                        <li>تهتز عروش الطغاة ويخضع لك الأعداء</li>
+                                        <li>تتفتح لك أبواب النصر والتمكين</li>
+                                        <li>تتنزل عليك ملائكة النصر والمدد</li>
+                                        <li>تتحطم أي قوة معادية مهما بلغت قوتها</li>
+                                    </ul>
+                                    <p>طريقة الاستخدام: اقرأه 100 مرة في ليلة الجمعة بعد صلاة العشاء، ثم 40 مرة قبل أي مواجهة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الغالب والمغلوب -->
+                    <div class="tab-content" id="dominant-content">
+                        <h2 class="section-title"><i class="fas fa-crown"></i> حساب الغالب والمغلوب</h2>
+                        
+                        <div class="dominant-result" id="dominantResult">
+                            أدخل اسمين واضغط على "احسب الغالب والمغلوب"
+                        </div>
+                        
+                        <div class="dominant-details">
+                            <div class="dominant-card">
+                                <div class="dominant-card-title">الاسم الأول</div>
+                                <div class="result-value" id="name1Result">-</div>
+                                <div class="result-label" style="margin-top: 15px;">البرج الروحاني</div>
+                                <div class="result-value" id="sign1Result">-</div>
+                                <div class="result-label" style="margin-top: 15px;">الكوكب الحاكم</div>
+                                <div class="result-value" id="planet1Result">-</div>
+                            </div>
+                            
+                            <div class="dominant-card">
+                                <div class="dominant-card-title">الاسم الثاني</div>
+                                <div class="result-value" id="name2Result">-</div>
+                                <div class="result-label" style="margin-top: 15px;">البرج الروحاني</div>
+                                <div class="result-value" id="sign2Result">-</div>
+                                <div class="result-label" style="margin-top: 15px;">الكوكب الحاكم</div>
+                                <div class="result-value" id="planet2Result">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="dominant-analysis">
+                            <h3 class="section-title"><i class="fas fa-info-circle"></i> تحليل النتيجة</h3>
+                            <div class="detail-value" id="dominantAnalysis">
+                                سيظهر هنا تحليل نتيجة الغالب والمغلوب بناءً على الأسماء والأبراج
+                            </div>
+                        </div>
+                        
+                        <div class="talisman">
+                            <h3 class="talisman-title">كلمات القوة للغلبة والنصر</h3>
+                            <div class="secret-words">
+                                <div class="secret-word">غلب</div>
+                                <div class="secret-word">قهر</div>
+                                <div class="secret-word">نصر</div>
+                                <div class="secret-word">قوة</div>
+                                <div class="secret-word">عزة</div>
+                            </div>
+                            
+                            <div class="talisman-explanation">
+                                <p>هذه الكلمات تمثل مفاتيح الأسرار التي ذكرها الإمام البوني في كتابه "شمس المعارف" لتحقيق الغلبة والنصر:</p>
+                                <ul style="list-style-type: none; padding: 0; text-align: right;">
+                                    <li><strong>غلب</strong>: تشير إلى القوة والغلبة والنصر على الأعداء</li>
+                                    <li><strong>قهر</strong>: تمنح القدرة على التغلب على العقبات</li>
+                                    <li><strong>نصر</strong>: تجلب النصر في الصراعات والمنافسات</li>
+                                    <li><strong>قوة</strong>: تزيد من القوة البدنية والروحانية</li>
+                                    <li><strong>عزة</strong>: تعزز المكانة والهيبة والنفوذ</li>
+                                </ul>
+                                <p>طريقة الاستخدام: اكتب هذه الكلمات على ورقة بيضاء يوم الخميس عند شروق الشمس. احملها معك واقرأها 3 مرات عند الحاجة إلى القوة والغلبة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>برنامج الخاتم السليماني المتكامل - الأسرار الروحانية الكاملة</p>
+            <p class="power-source">بسم الله الرحمن الرحيم، وما توفيقي إلا بالله عليه توكلت وإليه أنيب</p>
+            <p>جميع الحقوق محفوظة © 1445 هـ - أسرار الإمام البوني وعلي بن أبي طالب</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات البروج والكواكب حسب الخاتم السليماني
+        const signs = [
+            { name: "الحمل", planet: "المريخ", icon: "♈", element: "نار" },
+            { name: "الثور", planet: "الزهرة", icon: "♉", element: "تراب" },
+            { name: "الجوزاء", planet: "عطارد", icon: "♊", element: "هواء" },
+            { name: "السرطان", planet: "القمر", icon: "♋", element: "ماء" },
+            { name: "الأسد", planet: "الشمس", icon: "♌", element: "نار" },
+            { name: "العذراء", planet: "عطارد", icon: "♍", element: "تراب" },
+            { name: "الميزان", planet: "الزهرة", icon: "♎", element: "هواء" },
+            { name: "العقرب", planet: "المريخ", icon: "♏", element: "ماء" },
+            { name: "القوس", planet: "المشتري", icon: "♐", element: "نار" },
+            { name: "الجدي", planet: "زحل", icon: "♑", element: "تراب" },
+            { name: "الدلو", planet: "أورانوس", icon: "♒", element: "هواء" },
+            { name: "الحوت", planet: "نبتون", icon: "♓", element: "ماء" }
+        ];
+        
+        // تفاصيل الكواكب حسب الخاتم السليماني
+        const planets = {
+            "المريخ": {
+                servants: ["سمهائيل", "سيتائيل", "عامائيل", "فرقبيائيل"],
+                days: ["الثلاثاء"],
+                wars: "يغلب في معارك الشجاعة والتصميم والمفاجأة",
+                strengths: "الشجاعة، الإقدام، القيادة، الحماس، الإرادة القوية",
+                weaknesses: "الاندفاع، العدوانية، التسرع، قلة الصبر",
+                strategy: "الهجوم المباغت، استخدام عنصر المفاجأة، الحرب الخاطفة",
+                dominant: ["الشمس", "المشتري", "القمر"],
+                dominated: ["الزهرة", "عطارد", "زحل"],
+                upperNames: ["مدين", "باركيل", "أوزيا", "نوريل"],
+                lowerNames: ["غضوب", "حرب", "نار", "سيف"],
+                spiritualStatus: "حاكم على القوة والعنف والطاقة والانتصار"
+            },
+            "الزهرة": {
+                servants: ["عنانيائيل", "رحيمائيل", "دانيال", "حبيبيائيل"],
+                days: ["الجمعة"],
+                wars: "تغلب في معارك الحب والجمال والإقناع",
+                strengths: "الإقناع، الجمال، الانسجام، الدبلوماسية، الحكمة",
+                weaknesses: "التسويف، التبعية، العاطفية المفرطة، التردد",
+                strategy: "الدبلوماسية، إقامة التحالفات، الحرب النفسية، استمالة القلوب",
+                dominant: ["المريخ", "زحل", "القمر"],
+                dominated: ["الشمس", "المشتري", "عطارد"],
+                upperNames: ["هاجي", "عزي", "رعمة", "جماليل"],
+                lowerNames: ["زهرة", "عشق", "جمال", "حب"],
+                spiritualStatus: "حاكمة على الحب والانسجام والجمال والعلاقات"
+            },
+            "عطارد": {
+                servants: ["ميكائيل", "سرافيائيل", "روفائيل", "جبرائيل"],
+                days: ["الأربعاء"],
+                wars: "يغلب في معارك الذكاء والاتصال والمعلومات",
+                strengths: "الذكاء، التواصل، المرونة، السرعة، التحليل",
+                weaknesses: "التردد، عدم الحسم، التشتت، السطحية",
+                strategy: "الحرب المعلوماتية، الخداع الاستراتيجي، سرعة الحركة، التجسس",
+                dominant: ["القمر", "الزهرة", "الشمس"],
+                dominated: ["زحل", "المريخ", "المشتري"],
+                upperNames: ["كوكب", "عقلي", "بيان", "حكيم"],
+                lowerNames: ["سريع", "ذكي", "رسول", "ناقل"],
+                spiritualStatus: "حاكم على التواصل والمعرفة والذكاء والعلوم"
+            },
+            "القمر": {
+                servants: ["جبرائيل", "قفصيائيل", "مطرائيل", "روحائيل"],
+                days: ["الاثنين"],
+                wars: "يغلب في معارك الحدس والعاطفة والتكيف",
+                strengths: "الحدس، الحساسية، التكيف، الصبر، الإبداع",
+                weaknesses: "التقلب المزاجي، الانطواء، الحساسية المفرطة، الخوف",
+                strategy: "الحرب النفسية، استخدام التوقيت المناسب، معرفة نقاط الضعف، حرب العصابات",
+                dominant: ["الشمس", "المشتري", "الزهرة"],
+                dominated: ["زحل", "المريخ", "عطارد"],
+                upperNames: ["ساهر", "قمر", "ليل", "منير"],
+                lowerNames: ["نور", "شعاع", "خيال", "حلم"],
+                spiritualStatus: "حاكم على العواطف والحدس والأحلام والأسرار"
+            },
+            "الشمس": {
+                servants: ["ميخائيل", "رفائيل", "أوريئيل", "متاترون"],
+                days: ["الأحد"],
+                wars: "تغلب في معارك القيادة والإرادة والهيبة",
+                strengths: "القيادة، الثقة، الإرادة، الكرم، الشجاعة",
+                weaknesses: "الغرور، التسلط، عدم المرونة، الأنانية",
+                strategy: "الهجوم المباشر، القيادة الملهمة، توحيد الصفوف، حرب المناورة",
+                dominant: ["المشتري", "القمر", "المريخ"],
+                dominated: ["زحل", "الزهرة", "عطارد"],
+                upperNames: ["شمس", "نور", "ضياء", "ملك"],
+                lowerNames: ["هار", "حار", "ساطع", "قاهر"],
+                spiritualStatus: "حاكمة على القوة والقيادة والحيوية والتمكين"
+            },
+            "المشتري": {
+                servants: ["سرائيل", "روقيائيل", "سمهليل", "عنانيائيل"],
+                days: ["الخميس"],
+                wars: "يغلب في معارك الثبات والاستقرار والحكمة",
+                strengths: "الحكمة، الكرم، التفاؤل، العدل، التخطيط",
+                weaknesses: "الإفراط، الثقة الزائدة، التبذير، التهور",
+                strategy: "التخطيط طويل المدى، استخدام الموارد بحكمة، بناء التحالفات، الحرب الاستباقية",
+                dominant: ["القمر", "الزهرة", "الشمس"],
+                dominated: ["المريخ", "عطارد", "زحل"],
+                upperNames: ["يهوه", "أدوناي", "إيل", "رحيم"],
+                lowerNames: ["أبغار", "ناقوس", "زعفر", "موسع"],
+                spiritualStatus: "حاكم على الحكمة والرحمة والتوسع والبركة"
+            },
+            "زحل": {
+                servants: ["كفائيل", "عزريائيل", "عفريائيل", "مسطائيل"],
+                days: ["السبت"],
+                wars: "يغلب في معارك الصبر والتحمل والثبات",
+                strengths: "الصبر، الانضباط، المسؤولية، الحكمة، الثبات",
+                weaknesses: "التشاؤم، البطء، الجمود، القسوة",
+                strategy: "الحرب الاستنزافية، الدفاع القوي، الصبر والتحمل، حرب التحصينات",
+                dominant: ["الشمس", "الزهرة", "المريخ"],
+                dominated: ["القمر", "المشتري", "عطارد"],
+                upperNames: ["قدير", "حكيم", "صابر", "قوي"],
+                lowerNames: ["بطيء", "بارد", "كثيف", "حجر"],
+                spiritualStatus: "حاكم على الزمن والانضباط والمسؤولية والثبات"
+            },
+            "أورانوس": {
+                servants: ["نورائيل", "روميائيل", "عزازيل", "مطرائيل"],
+                days: ["السبت"],
+                wars: "يغلب في معارك التغيير والثورة والابتكار",
+                strengths: "الإبداع، التغيير، التمرد، الحدس، الابتكار",
+                weaknesses: "عدم الاستقرار، التطرف، الفوضى، الاندفاع",
+                strategy: "الحرب غير التقليدية، استخدام التكنولوجيا، التغيير المفاجئ، حرب العصابات الحديثة",
+                dominant: ["المشتري", "عطارد", "زحل"],
+                dominated: ["القمر", "الزهرة", "الشمس"],
+                upperNames: ["مبدع", "ثائر", "جديد", "مختلف"],
+                lowerNames: ["صاعقة", "برق", "تغيير", "ثورة"],
+                spiritualStatus: "حاكم على التغيير والثورة والابتكار والتجديد"
+            },
+            "نبتون": {
+                servants: ["رفائيل", "جبرائيل", "روحائيل", "ميكائيل"],
+                days: ["الخميس"],
+                wars: "يغلب في معارك الخيال والحدس والتأثير النفسي",
+                strengths: "الحدس، الإلهام، التأثير النفسي، الحساسية، الإبداع",
+                weaknesses: "الوهم، الهروب من الواقع، الضعف، التبعية",
+                strategy: "الحرب النفسية، استخدام الفن والإعلام، التأثير الخفي، حرب المعلومات المضللة",
+                dominant: ["القمر", "المشتري", "الزهرة"],
+                dominated: ["المريخ", "عطارد", "زحل"],
+                upperNames: ["خيال", "حلم", "وهم", "سراب"],
+                lowerNames: ["بحر", "ماء", "غموض", "خفاء"],
+                spiritualStatus: "حاكم على الخيال والحدس والأحلام والأوهام"
+            }
+        };
+        
+        // كلمات سرية للطلسم
+        const secretWords = [
+            "غلب", "السن", "خُلُو", "إنه", "الرجيم", "الجمن", "بسم", "سلمان", 
+            "نور", "حكمة", "عزة", "نصر", "تمكين", "قوة", "حماية", "سر"
+        ];
+        
+        // كلمات سرية للحروب
+        const warWords = [
+            "بكم", "حكيم", "دائرة", "الأعراب", "الغلبة", "النصر", "السيطرة", 
+            "التحصين", "الصمود", "الكرامة", "الظفر", "العزة", "التمكين"
+        ];
+        
+        // دالة حساب البرج من الاسم
+        function calculateSignFromName(name) {
+            // تحويل الاسم إلى أرقام حسب الحساب الأبجدي
+            const abjadValues = {
+                'أ': 1, 'ا': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9,
+                'ي': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+                'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900,
+                'غ': 1000
+            };
+            
+            let sum = 0;
+            for (let char of name) {
+                if (abjadValues[char]) {
+                    sum += abjadValues[char];
+                }
+            }
+            
+            // حساب البرج من المجموع
+            const signIndex = (sum % 12) - 1;
+            return signIndex >= 0 ? signs[signIndex] : signs[11];
+        }
+        
+        // دالة توليد الطلسم
+        function generateTalisman(name, mother, birthdate) {
+            // توليد كود فريد من الأسماء وتاريخ الميلاد
+            let code = "";
+            for (let char of name) {
+                code += char.charCodeAt(0).toString(16).slice(-1);
+            }
+            for (let char of mother) {
+                code += char.charCodeAt(0).toString(16).slice(-1);
+            }
+            
+            // إضافة تاريخ الميلاد
+            const date = new Date(birthdate);
+            code += date.getDate().toString().padStart(2, '0');
+            code += (date.getMonth() + 1).toString().padStart(2, '0');
+            code += date.getFullYear().toString().slice(-2);
+            
+            // توليد كود الطلسم النهائي
+            const talismanCode = "خاتم سليمان " + code;
+            return talismanCode;
+        }
+        
+        // دالة استخراج الكلمات السرية
+        function extractSecretWords(name, mother, type = 'general') {
+            const words = type === 'war' ? warWords : secretWords;
+            const combined = name + mother;
+            const extracted = [];
+            
+            // اختيار كلمات عشوائية مع مراعاة طول الاسم
+            const count = 5;
+            for (let i = 0; i < count; i++) {
+                const index = (combined.length * (i + 1)) % words.length;
+                extracted.push(words[index]);
+            }
+            
+            return extracted;
+        }
+        
+        // دالة تحليل الحروب
+        function analyzeWar(innerPlanet) {
+            const planet = planets[innerPlanet];
+            if (!planet) return {};
+            
+            // توليد إحصائيات عشوائية بناءً على الكوكب
+            const defense = 70 + Math.floor(Math.random() * 20);
+            const attack = 60 + Math.floor(Math.random() * 25);
+            const endurance = 80 + Math.floor(Math.random() * 15);
+            const strategy = 75 + Math.floor(Math.random() * 20);
+            
+            return {
+                result: planet.wars,
+                defense,
+                attack,
+                endurance,
+                strategy,
+                strengths: planet.strengths,
+                weaknesses: planet.weaknesses,
+                strategyText: planet.strategy
+            };
+        }
+        
+        // دالة حساب الغالب والمغلوب
+        function calculateDominant() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+            
+            if (!name1 || !name2) {
+                alert('الرجاء إدخال الاسمين');
+                return;
+            }
+            
+            // حساب البرج لكل اسم
+            const sign1 = calculateSignFromName(name1);
+            const sign2 = calculateSignFromName(name2);
+            
+            // حساب القيمة العددية لكل اسم (المجموع)
+            const abjadValues = {
+                'أ': 1, 'ا': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9,
+                'ي': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+                'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900,
+                'غ': 1000
+            };
+            
+            const sum1 = [...name1].reduce((sum, char) => sum + (abjadValues[char] || 0), 0);
+            const sum2 = [...name2].reduce((sum, char) => sum + (abjadValues[char] || 0), 0);
+            
+            // تحديد الغالب والمغلوب
+            let dominantName, dominatedName, dominantSign, dominatedSign;
+            if (sum1 > sum2) {
+                dominantName = name1;
+                dominatedName = name2;
+                dominantSign = sign1.name;
+                dominatedSign = sign2.name;
+            } else if (sum2 > sum1) {
+                dominantName = name2;
+                dominatedName = name1;
+                dominantSign = sign2.name;
+                dominatedSign = sign1.name;
+            } else {
+                dominantName = "تعادل";
+                dominatedName = "تعادل";
+                dominantSign = sign1.name + " و " + sign2.name;
+                dominatedSign = "لا يوجد مغلوب";
+            }
+            
+            // عرض النتائج
+            document.getElementById('name1Result').textContent = name1;
+            document.getElementById('name2Result').textContent = name2;
+            document.getElementById('sign1Result').textContent = sign1.name;
+            document.getElementById('sign2Result').textContent = sign2.name;
+            document.getElementById('planet1Result').textContent = sign1.planet;
+            document.getElementById('planet2Result').textContent = sign2.planet;
+            
+            if (dominantName === "تعادل") {
+                document.getElementById('dominantResult').textContent = "القوتان متساويتان، لا غالب ولا مغلوب";
+                document.getElementById('dominantAnalysis').textContent = "القوتان متساويتان، وهذا نادر الحدوث. يدل على التوازن والتكامل بين الطرفين. كل منهما قوي في مجاله، ويمكن أن يكونا متكاملين إذا تعاونا، أو متعادلين إذا تصارعا.";
+            } else {
+                document.getElementById('dominantResult').textContent = `${dominantName} (برج ${dominantSign}) غالب على ${dominatedName} (برج ${dominatedSign})`;
+                document.getElementById('dominantAnalysis').textContent = `صاحب اسم "${dominantName}" (برج ${dominantSign}) غالب على صاحب اسم "${dominatedName}" (برج ${dominatedSign}). 
+                هذا يدل على تفوق الطاقة الروحانية للغالب وقدرته على التأثير على المغلوب في الصراعات والمواجهات. 
+                الغالب يتمتع بطاقة روحية أقوى وقدرة أكبر على التحكم في المواقف.`;
+            }
+            
+            // التبديل إلى تبويب الغالب والمغلوب
+            switchTab('dominant');
+            
+            // إظهار قسم النتائج إذا كان مخفياً
+            document.getElementById('results').style.display = 'block';
+        }
+        
+        // دالة تبديل التبويبات
+        function switchTab(tabId) {
+            // إخفاء كل المحتوى
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إزالة النشاط من كل التبويبات
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المحدد
+            document.getElementById(tabId + '-content').classList.add('active');
+            
+            // تفعيل التبويب المحدد
+            document.querySelectorAll('.tab').forEach(tab => {
+                if (tab.textContent.includes(
+                    tabId === 'results' ? 'الأساسية' : 
+                    tabId === 'talisman' ? 'الطلسم' : 
+                    tabId === 'war' ? 'الحروب' :
+                    'الغالب'
+                )) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+        
+        // دالة كشف الأسرار
+        function revealSecret(element) {
+            element.classList.add('revealed');
+            element.querySelector('.secret-content').style.display = 'block';
+        }
+        
+        // دالة الحساب الرئيسية
+        function calculate() {
+            const name = document.getElementById('name').value.trim();
+            const mother = document.getElementById('mother').value.trim();
+            const birthdate = document.getElementById('birthdate').value;
+            const intention = document.getElementById('intention').value.trim();
+            
+            if (!name || !mother || !birthdate) {
+                alert('الرجاء ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // حساب البرج الباطني من اسم الشخص
+            const innerSign = calculateSignFromName(name);
+            
+            // حساب البرج الروحاني من اسم الأم
+            const spiritualSign = calculateSignFromName(mother);
+            
+            // الحصول على تفاصيل الكوكب الروحاني
+            const spiritualPlanet = planets[spiritualSign.planet];
+            
+            // توليد الطلسم
+            const talismanCode = generateTalisman(name, mother, birthdate);
+            
+            // استخراج الكلمات السرية
+            const generalSecrets = extractSecretWords(name, mother);
+            const warSecrets = extractSecretWords(name, mother, 'war');
+            
+            // تحليل الحروب
+            const warAnalysis = analyzeWar(innerSign.planet);
+            
+            // عرض النتائج
+            document.getElementById('innerSign').textContent = innerSign.name;
+            document.getElementById('spiritualSign').textContent = spiritualSign.name;
+            document.getElementById('innerPlanet').textContent = innerSign.planet;
+            document.getElementById('spiritualPlanet').textContent = spiritualSign.planet;
+            
+            document.getElementById('servants').textContent = spiritualPlanet.servants.join('، ');
+            document.getElementById('days').textContent = spiritualPlanet.days.join('، ') + " عند اكتمال القمر";
+            document.getElementById('upperNames').textContent = spiritualPlanet.upperNames.join('، ');
+            document.getElementById('spiritualStatus').textContent = spiritualPlanet.spiritualStatus;
+            
+            document.getElementById('dominantPlanet').textContent = spiritualPlanet.dominant.join('، ');
+            document.getElementById('dominatedPlanet').textContent = spiritualPlanet.dominated.join('، ');
+            
+            // تحديث الطلسم
+            document.getElementById('talismanCode').textContent = talismanCode;
+            
+            // تحديث تحليل الحروب
+            document.getElementById('warResult').textContent = warAnalysis.result;
+            document.getElementById('strengths').textContent = warAnalysis.strengths;
+            document.getElementById('weaknesses').textContent = warAnalysis.weaknesses;
+            document.getElementById('strategy').textContent = warAnalysis.strategyText;
+            
+            // إظهار النتائج
+            document.getElementById('results').style.display = 'block';
+            
+            // إخفاء جميع الأسرار عند إعادة الحساب
+            document.querySelectorAll('.hidden-secret').forEach(el => {
+                el.classList.remove('revealed');
+                el.querySelector('.secret-content').style.display = 'none';
+            });
+        }
+        
+        // تهيئة تاريخ الميلاد إلى تاريخ اليوم
+        window.onload = function() {
+            const today = new Date();
+            const formattedDate = today.toISOString().substring(0, 10);
+            document.getElementById('birthdate').value = formattedDate;
+        };
+    </script>
+</body>
+</html>
